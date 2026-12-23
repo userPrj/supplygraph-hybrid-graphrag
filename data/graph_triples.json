@@ -1,0 +1,19 @@
+[
+  {"src": "V-101", "rel": "SUPPLIES", "dst": "CNC-SENSOR"},
+  {"src": "V-101", "rel": "DELIVERS_TO", "dst": "PLANT-B"},
+  {"src": "V-101", "rel": "CERTIFIED_BY", "dst": "ISO-9001"},
+  {"src": "V-518", "rel": "SECONDARY_SUPPLIER_FOR", "dst": "CNC-SENSOR"},
+  {"src": "V-518", "rel": "MITIGATES", "dst": "SINGLE-SOURCE-RISK"},
+  {"src": "V-204", "rel": "OPERATES", "dst": "CORRIDOR-EU-IN"},
+  {"src": "CORRIDOR-EU-IN", "rel": "FEEDS", "dst": "PLANT-B"},
+  {"src": "CUSTOMS-HOLD", "rel": "DISRUPTS", "dst": "CORRIDOR-EU-IN"},
+  {"src": "V-309", "rel": "HAS_RISK", "dst": "SOC2-GAP"},
+  {"src": "SOC2-GAP", "rel": "TRIGGERS", "dst": "POLICY-FIN-10K"},
+  {"src": "POLICY-FIN-10K", "rel": "REQUIRES_APPROVAL", "dst": "VP-PROCUREMENT"},
+  {"src": "V-309", "rel": "SERVICES", "dst": "PLANT-A"},
+  {"src": "V-412", "rel": "SUPPLIES", "dst": "KILN-LINE-2"},
+  {"src": "KILN-LINE-2", "rel": "LOCATED_AT", "dst": "PLANT-A"},
+  {"src": "V-412", "rel": "CERTIFIED_BY", "dst": "ISO-14001"},
+  {"src": "V-625", "rel": "DELIVERS_TO", "dst": "PLANT-A"},
+  {"src": "V-625", "rel": "CERTIFIED_BY", "dst": "ISO-14001"}
+]

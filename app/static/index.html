@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SupplyGraph — Enterprise Hybrid GraphRAG Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:24px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .banner { background:#0f172a; color:#f8fafc; padding:18px 22px; border-radius:10px; margin-bottom:18px; }
+    .banner small { color:#cbd5e1; display:block; margin-top:4px; }
+    .card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:18px; margin-bottom:16px; }
+    input, select { padding:9px 11px; border:1px solid #94a3b8; border-radius:6px; font-size:14px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; }
+    button { background:#0f766e; color:#fff; border:none; padding:9px 16px; border-radius:6px; font-weight:600; cursor:pointer; }
+    .chip { background:#e2e8f0; color:#0f172a; border:none; padding:5px 10px; border-radius:99px; font-size:12px; cursor:pointer; margin:6px 6px 0 0; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:99px; font-size:12px; font-weight:700; }
+    .grounded { background:#ccfbf1; color:#0f766e; }
+    .abstained { background:#fee2e2; color:#991b1b; }
+    pre { background:#0f172a; color:#e2e8f0; padding:12px; border-radius:8px; overflow:auto; max-height:360px; font-size:12px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <strong>SupplyGraph — Enterprise Hybrid GraphRAG System</strong>
+    <small>Independent R&amp;D Demonstration (Synthetic Data) · BM25 + Vector + Knowledge Graph RRF · Message via Upwork to discuss this project.</small>
+  </div>
+  <div class="card">
+    <div class="row">
+      <input id="q" style="flex:1; min-width:260px;" value="Which secondary supplier mitigates a customs hold disrupting Plant B?">
+      <select id="mode">
+        <option value="hybrid_graph">Hybrid + GraphRAG (RRF)</option>
+        <option value="hybrid">BM25 + Vector Hybrid</option>
+        <option value="vector_only">Vector Only</option>
+      </select>
+      <button onclick="runQuery()">Run Retrieval</button>
+    </div>
+    <div style="margin-top:8px;">
+      <button class="chip" onclick="pick('Which secondary supplier mitigates a customs hold disrupting Plant B?')">Multi-hop: Customs Hold</button>
+      <button class="chip" onclick="pick('If a vendor has a SOC 2 exception, who must approve their renewal?')">Multi-hop: SOC 2 Policy</button>
+      <button class="chip" onclick="pick('What is our corporate cryptocurrency treasury policy for Mars cargo?')">Test Abstention Gate</button>
+    </div>
+  </div>
+  <div class="card">
+    <div id="statusLine">Run a query to inspect grounded citations, RRF signal breakdown, and traversed graph triples.</div>
+    <p id="answerText" style="font-size:15px; line-height:1.55;"></p>
+    <pre id="out"></pre>
+  </div>
+</div>
+<script>
+function pick(t){ q.value = t; runQuery(); }
+async function runQuery(){
+  const res = await fetch('/query',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({question:q.value,mode:mode.value,top_k:3})});
+  const d = await res.json();
+  const cls = d.status === 'grounded' ? 'grounded' : 'abstained';
+  statusLine.innerHTML = `<span class="badge ${cls}">${d.status.toUpperCase()}</span> &nbsp; Mode: <b>${d.mode}</b> &nbsp; Latency: ${d.latency_ms}ms &nbsp; Graph triples: ${d.subgraph_triples.length}`;
+  answerText.textContent = d.answer;
+  out.textContent = JSON.stringify(d, null, 2);
+}
+runQuery();
+</script>
+</body>
+</html>

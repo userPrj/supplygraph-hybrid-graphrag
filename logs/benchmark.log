@@ -1,0 +1,4 @@
+=== SUPPLYGRAPH HYBRID GRAPHRAG BENCHMARK (6 EVALUATED QUERIES) ===
+vector_only    | Recall@3= 80.0% | MRR=1.000 | AbstainAcc=100.0% | AvgLat=0.11ms
+hybrid         | Recall@3= 90.0% | MRR=1.000 | AbstainAcc=100.0% | AvgLat=0.10ms
+hybrid_graph   | Recall@3=100.0% | MRR=0.900 | AbstainAcc=100.0% | AvgLat=0.11ms

@@ -1,0 +1,10 @@
+test_exact_clause_lookup_returns_inline_citation (test_graphrag.TestHybridGraphRAG.test_exact_clause_lookup_returns_inline_citation) ... ok
+test_invalid_mode_raises_value_error (test_graphrag.TestHybridGraphRAG.test_invalid_mode_raises_value_error) ... ok
+test_multi_hop_customs_hold_finds_secondary_supplier (test_graphrag.TestHybridGraphRAG.test_multi_hop_customs_hold_finds_secondary_supplier) ... ok
+test_out_of_domain_query_triggers_abstention (test_graphrag.TestHybridGraphRAG.test_out_of_domain_query_triggers_abstention) ... ok
+test_soc2_policy_escalation_links_vp_procurement (test_graphrag.TestHybridGraphRAG.test_soc2_policy_escalation_links_vp_procurement) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK

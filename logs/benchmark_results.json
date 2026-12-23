@@ -1,0 +1,263 @@
+{
+  "vector_only": {
+    "recall_at_3": 80.0,
+    "mrr": 1.0,
+    "abstention_accuracy": 100.0,
+    "avg_latency_ms": 0.11,
+    "details": [
+      {
+        "id": "Q1",
+        "type": "exact_clause",
+        "got": [
+          "CTR-2026-01",
+          "CTR-2026-05",
+          "CTR-2026-02"
+        ],
+        "expected": [
+          "CTR-2026-01"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q2",
+        "type": "multi_hop",
+        "got": [
+          "INC-2026-14",
+          "CTR-2026-04",
+          "CTR-2026-02"
+        ],
+        "expected": [
+          "CTR-2026-05",
+          "INC-2026-14"
+        ],
+        "recall@3": 0.5,
+        "rr": 1.0
+      },
+      {
+        "id": "Q3",
+        "type": "multi_hop",
+        "got": [
+          "CTR-2026-03",
+          "CTR-2026-02",
+          "CTR-2026-05"
+        ],
+        "expected": [
+          "POL-2026-08",
+          "CTR-2026-03"
+        ],
+        "recall@3": 0.5,
+        "rr": 1.0
+      },
+      {
+        "id": "Q4",
+        "type": "multi_hop",
+        "got": [
+          "CTR-2026-04",
+          "CTR-2026-06",
+          "CTR-2026-02"
+        ],
+        "expected": [
+          "CTR-2026-04",
+          "CTR-2026-06"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q5",
+        "type": "lexical_exact",
+        "got": [
+          "CTR-2026-02",
+          "CTR-2026-03",
+          "POL-2026-08"
+        ],
+        "expected": [
+          "CTR-2026-02"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q6",
+        "type": "abstention",
+        "status": "abstained",
+        "ok": true
+      }
+    ]
+  },
+  "hybrid": {
+    "recall_at_3": 90.0,
+    "mrr": 1.0,
+    "abstention_accuracy": 100.0,
+    "avg_latency_ms": 0.1,
+    "details": [
+      {
+        "id": "Q1",
+        "type": "exact_clause",
+        "got": [
+          "CTR-2026-01",
+          "CTR-2026-05",
+          "CTR-2026-02"
+        ],
+        "expected": [
+          "CTR-2026-01"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q2",
+        "type": "multi_hop",
+        "got": [
+          "INC-2026-14",
+          "CTR-2026-02",
+          "CTR-2026-04"
+        ],
+        "expected": [
+          "CTR-2026-05",
+          "INC-2026-14"
+        ],
+        "recall@3": 0.5,
+        "rr": 1.0
+      },
+      {
+        "id": "Q3",
+        "type": "multi_hop",
+        "got": [
+          "CTR-2026-03",
+          "POL-2026-08",
+          "CTR-2026-02"
+        ],
+        "expected": [
+          "POL-2026-08",
+          "CTR-2026-03"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q4",
+        "type": "multi_hop",
+        "got": [
+          "CTR-2026-04",
+          "CTR-2026-06",
+          "INC-2026-14"
+        ],
+        "expected": [
+          "CTR-2026-04",
+          "CTR-2026-06"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q5",
+        "type": "lexical_exact",
+        "got": [
+          "CTR-2026-02",
+          "CTR-2026-01",
+          "CTR-2026-03"
+        ],
+        "expected": [
+          "CTR-2026-02"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q6",
+        "type": "abstention",
+        "status": "abstained",
+        "ok": true
+      }
+    ]
+  },
+  "hybrid_graph": {
+    "recall_at_3": 100.0,
+    "mrr": 0.9,
+    "abstention_accuracy": 100.0,
+    "avg_latency_ms": 0.11,
+    "details": [
+      {
+        "id": "Q1",
+        "type": "exact_clause",
+        "got": [
+          "CTR-2026-01",
+          "CTR-2026-05",
+          "CTR-2026-02"
+        ],
+        "expected": [
+          "CTR-2026-01"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q2",
+        "type": "multi_hop",
+        "got": [
+          "INC-2026-14",
+          "CTR-2026-02",
+          "CTR-2026-05"
+        ],
+        "expected": [
+          "CTR-2026-05",
+          "INC-2026-14"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q3",
+        "type": "multi_hop",
+        "got": [
+          "CTR-2026-03",
+          "POL-2026-08",
+          "CTR-2026-04"
+        ],
+        "expected": [
+          "POL-2026-08",
+          "CTR-2026-03"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q4",
+        "type": "multi_hop",
+        "got": [
+          "CTR-2026-04",
+          "CTR-2026-06",
+          "INC-2026-14"
+        ],
+        "expected": [
+          "CTR-2026-04",
+          "CTR-2026-06"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0
+      },
+      {
+        "id": "Q5",
+        "type": "lexical_exact",
+        "got": [
+          "CTR-2026-01",
+          "CTR-2026-02",
+          "CTR-2026-05"
+        ],
+        "expected": [
+          "CTR-2026-02"
+        ],
+        "recall@3": 1.0,
+        "rr": 0.5
+      },
+      {
+        "id": "Q6",
+        "type": "abstention",
+        "status": "abstained",
+        "ok": true
+      }
+    ]
+  }
+}
